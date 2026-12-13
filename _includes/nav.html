@@ -1,15 +1,9 @@
  <!-- Navigation -->
 <nav class="navbar navbar-custom navbar-expand-md fixed-top" role="navigation">
     <div class="container">
-        {% if page.url == "/" %}
-        <a class="navbar-brand page-scroll" href="{{ "#page-top" }}">
+        <a class="navbar-brand page-scroll" href="{{ "/" | relative_url }}">
             {{ site.inline-logo }}
         </a>
-        {% else %}
-        <a class="navbar-brand page-scroll" href="{{ "#page-top" | relative_url }}">
-            {{ site.inline-logo }}
-        </a>
-        {% endif %}
 
         <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-main-collapse" aria-controls="navbar-main-collapse" aria-expanded="false" aria-label="Toggle navigation">
             <i class="fa fa-bars"></i>
