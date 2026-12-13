@@ -130,6 +130,8 @@ exclude:
   - README.md
   - CONTRIBUTING.md
   - dev_docs/
+  - AGENTS.md
+  - CLAUDE.md
 
 include:
   - pages/

@@ -9,8 +9,8 @@ Do not edit generated files in `_site/` directly.
 
 ### Relationship with the main website
 
-This repository is typically linked as a Git submodule in the main multi-year conference website repository.
-When changes are merged into the `main` branch of this repository, it should trigger a GitHub Actions workflow (in the main repository) to update the submodule pointer and rebuild the unified site.
+This repository is linked as a Git submodule in the main multi-year conference website repository (`mlinpl/conference.mlinpl.org`).
+When changes are merged into the `main` branch of this repository, it triggers a GitHub Actions workflow in the main repository to update the submodule pointer and rebuild the unified site, which deploys this edition at both `/` and `/2026/`. Keep `baseurl: "/2026"` in `_config.yml`.
 
 ## Local setup
 
@@ -52,13 +52,22 @@ git switch -c feature/short-description
 2. Make your changes. 
    - Content and data can be found in `_data/`, `pages/`, `_includes/` and `_layouts/`.
 3. Verify your changes locally by checking `http://localhost:4000` (ensure `bash run_locally.sh` is running).
-4. Commit with a clear and concise message.
+4. Commit with a clear, concise subject line in the imperative mood (capitalized first word, no trailing period, no body unless needed).
 5. Open a pull request against this repository.
 
 Suggested branch prefixes:
 - `feature/...`
 - `fix/...`
 - `chore/...`
+
+**Adding non-site files.**
+Any new root-level `.md` or tooling file will be built and published to `_site/` unless added to `exclude:` in `_config.yml`.
+
+**Styling and scripts.**
+Prefer Bootstrap 5 utilities/components or existing custom classes over new ad-hoc CSS or inline styles; add new CSS under `_includes/css/` only when neither covers what you need. Custom scripts under `_includes/js/` must use vanilla JS (no jQuery).
+
+**Asset cache busting.**
+Static files under `libs/` are cached by browsers and GitHub Pages. When updating a CSS or JS library there, add or bump a version query string (e.g. `?v=5.3.8`) in `_includes/head.html` and `_includes/js.html`.
 
 **When adding images use optimized versions.**
 Add the original files first under `_images/<group>/` (e.g. `_images/sponsors/`), run `bash scripts/optimize_images.sh` (or `npm run images:optimize`), and refer to optimized versions from `images/optimized/` in the website content. `_images/` is not published; SVGs are copied to `images/optimized/` as they are.
@@ -71,7 +80,8 @@ Add the original files first under `_images/<group>/` (e.g. `_images/sponsors/`)
 
 ## Data conventions
 
-- **Affiliations** (`author-title` and similar): separate multiple institutions with ` / ` (space-slash-space), e.g. `University of Warsaw / ML in PL`.
+- **Language**: use American English and the Oxford comma (e.g., `talks, posters, and tutorials`, not `talks, posters and tutorials`).
+- **Affiliations** (`author-affiliation`, `affiliation`, and similar): use a YAML list for multiple institutions (templates join them with ` / ` automatically), e.g. `[University of Warsaw, ML in PL]`.
 - **Co-authors**: list as a single comma-separated string, e.g. `Jane Doe, John Smith`.
 - **Missing images**: when no photo is available, use `images/empty.png`.
 - **Dates and times**: format dates as `Weekday / DD Month` (e.g. `Saturday / 10 October`) and times as `HH:MM - HH:MM` (e.g. `12:15 - 13:45`).
